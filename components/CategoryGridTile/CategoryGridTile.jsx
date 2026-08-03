@@ -1,29 +1,11 @@
-import { useNavigation } from "@react-navigation/native";
-import { View, Text, Pressable, StyleSheet, Platform } from "react-native";
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import React from 'react';
 
-const CategoryGridTile = ({ itemData }) => {
-  const nav = useNavigation();
-
-  const navigateToMeals = () => {
-    nav.navigate("MealsOverview", {
-      categoryId: itemData.item.id,
-    });
-  };
-
+const CategoryGridTile = ({ title }) => {
   return (
     <View style={styles.gridItem}>
-      <Pressable
-        style={({ pressed }) => [
-          styles.button,
-          pressed ? styles.buttonPressed : null,
-          { backgroundColor: itemData.item.color },
-        ]}
-        android_ripple={{ color: "#ccc" }}
-        onPress={navigateToMeals}
-      >
-        <View style={styles.innerContainer}>
-          <Text>{itemData.item.title}</Text>
-        </View>
+      <Pressable style={styles.button}>
+        <Text>{title}</Text>
       </Pressable>
     </View>
   );
@@ -38,23 +20,17 @@ const styles = StyleSheet.create({
     height: 150,
     borderRadius: 8,
     elevation: 4,
-    backgroundColor: "white",
-    shadowOffset: { width: 0, height: 2 },
-    shadowColor: "black",
+    shadowColor: 'black',
+    backgroundColor: 'white',
     shadowOpacity: 0.25,
+    shadowOffset: { width: 0, height: 2 },
     shadowRadius: 8,
-    overflow: Platform.OS === "android" ? "hidden" : "visible",
-  },
-  innerContainer: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
   },
   button: {
     flex: 1,
-    borderRadius: 8,
-  },
-  buttonPressed: {
-    opacity: 0.5,
+    padding: 16,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
