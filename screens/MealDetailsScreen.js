@@ -1,13 +1,33 @@
-import { useRoute } from "@react-navigation/native";
-import { View, Text, Image, StyleSheet, ScrollView } from "react-native";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import {
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  ScrollView,
+  Button,
+} from "react-native";
 import { MEALS } from "../data/dummy-data";
 import MealDetails from "../components/MealDetails/MealDetails";
 import SubTitle from "../components/MealDetails/SubTitle";
 import List from "../components/MealDetails/List";
+import { useLayoutEffect } from "react";
+import IconButton from "../components/IconButton/IconButton";
 
 const MealDetailsScreen = () => {
   const { params } = useRoute();
+  const navigation = useNavigation();
   const selectedMeal = MEALS.find((meal) => meal.id === params.mealId);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => {
+        return (
+          <IconButton name="star" onPress={() => alert("Button tapped!")} />
+        );
+      },
+    });
+  }, [navigation]);
 
   return (
     <ScrollView>
