@@ -3,17 +3,24 @@ import React from 'react';
 import { CATEGORIES } from './../data/dummy-data';
 import CategoryGridTile from '../components/CategoryGridTile/CategoryGridTile';
 
-const CategoriesScreen = () => {
+const CategoriesScreen = ({ navigation }) => {
+  const navigateToTheMealsOverView = (item) => () => {
+    navigation.navigate('MealsOverView', { categoryId: item.id });
+  };
   return (
     <FlatList
       data={CATEGORIES}
       keyExtractor={(item) => item.id}
       numColumns={2}
       renderItem={({ item }) => (
-        <CategoryGridTile title={item.title} color={item.color} />
+        <CategoryGridTile
+          title={item.title}
+          color={item.color}
+          onPress={navigateToTheMealsOverView(item)}
+        />
       )}
     />
   );
 };
-1;
+
 export default CategoriesScreen;
