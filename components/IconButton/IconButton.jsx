@@ -1,6 +1,5 @@
-import { View, Text, Pressable, StyleSheet } from "react-native";
-import React from "react";
-import { Ionicons } from "@expo/vector-icons";
+import { Pressable, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 const IconButton = ({ onPress, name }) => {
   return (
@@ -17,6 +16,6 @@ export default IconButton;
 
 const styles = StyleSheet.create({
   pressed: {
-    opacity: 2.5,
+    opacity: 0.7,
   },
 });

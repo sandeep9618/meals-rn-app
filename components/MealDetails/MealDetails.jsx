@@ -1,29 +1,34 @@
-import { StyleSheet, Text, View } from "react-native";
+import { View, Text, StyleSheet } from 'react-native';
+import React from 'react';
 
-const MealDetails = ({ item, style, textStyle }) => {
+export default function MealDetails({
+  duration,
+  complexity,
+  affordability,
+  textStyle,
+}) {
   return (
-    <View style={[styles.details, style]}>
-      <Text style={[styles.detailItem, textStyle]}>{item.duration}</Text>
-      <Text style={[styles.detailItem, textStyle]}>
-        {item.complexity.toUpperCase()}
+    <View style={styles.details}>
+      <Text style={[styles.detailsItem, textStyle]}>{duration}</Text>
+      <Text style={[styles.detailsItem, textStyle]}>
+        {complexity.toUpperCase()}
       </Text>
-      <Text style={[styles.detailItem, textStyle]}>
-        {item.affordability.toUpperCase()}
+      <Text style={[styles.detailsItem, textStyle]}>
+        {affordability.toUpperCase()}
       </Text>
     </View>
   );
-};
+}
 
-export default MealDetails;
 const styles = StyleSheet.create({
   details: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     padding: 8,
   },
-  detailItem: {
+  detailsItem: {
     marginHorizontal: 4,
-    fontSize: 14,
+    fontSize: 12,
   },
 });

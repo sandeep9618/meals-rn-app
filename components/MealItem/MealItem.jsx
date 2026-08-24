@@ -7,8 +7,18 @@ import {
   Platform,
 } from 'react-native';
 import React from 'react';
+import { useNavigation } from '@react-navigation/native';
+import MealDetails from '../MealDetails/MealDetails';
 
 export default function MealItem({ item }) {
+  const navigation = useNavigation();
+
+  const onPressMeal = () => {
+    navigation.navigate('MealDetails', {
+      mealId: item.id,
+    });
+  };
+
   return (
     <View style={styles.mealItem}>
       <Pressable
@@ -16,21 +26,18 @@ export default function MealItem({ item }) {
           pressed ? styles.buttonPressed : null,
           styles.button,
         ]}
+        onPress={onPressMeal}
       >
         <View style={styles.innerContainer}>
           <View>
             <Image source={{ uri: item.imageUrl }} style={styles.image} />
             <Text style={styles.title}>{item.title}</Text>
           </View>
-          <View style={styles.details}>
-            <Text style={styles.detailsItem}>{item.duration}</Text>
-            <Text style={styles.detailsItem}>
-              {item.complexity.toUpperCase()}
-            </Text>
-            <Text style={styles.detailsItem}>
-              {item.affordability.toUpperCase()}
-            </Text>
-          </View>
+          <MealDetails
+            duration={item.duration}
+            complexity={item.complexity}
+            affordability={item.affordability}
+          />
         </View>
       </Pressable>
     </View>
@@ -66,16 +73,5 @@ const styles = StyleSheet.create({
   image: {
     width: '100%',
     height: 200,
-  },
-
-  details: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 8,
-  },
-  detailsItem: {
-    marginHorizontal: 4,
-    fontSize: 12,
   },
 });
